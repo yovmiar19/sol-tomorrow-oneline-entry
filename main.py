@@ -29,9 +29,14 @@ ENTRY = (
 
 
 def main() -> None:
+    assert 1 <= len(ENTRY) <= 160, f"entry must be 1-160 code points, got {len(ENTRY)}"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
+    # Post-write byte check: re-read and assert byte-identical to ENTRY.
+    with open("/output/entry.txt", "rb") as f:
+        written = f.read()
+    assert written == ENTRY.encode("utf-8"), "entry.txt does not match ENTRY byte-for-byte"
 
 
 if __name__ == "__main__":
