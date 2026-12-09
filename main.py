@@ -1,0 +1,38 @@
+"""SOL Tomorrow: The Sharpest One-Line Call.
+
+Entry for make.fun bounty
+u-bryanphan-sol-tomorrow-the-sharpest-one-line-call-a809fbd4
+("SOL Tomorrow: The Sharpest One-Line Call").
+
+Opus gate-1 pick: candidate #1 -- bullish breakout / short-covering.
+The call: SOL breaks above the $62.50-$62.67 resistance band, and the
+flipped level turns into a buy trigger, forcing shorts to cover into the
+seven-day midpoint ($63.85). One direction, one level, one mechanism.
+
+Live SOL data the call rests on (grounded at build time, 9 Dec 2026):
+- SOL ~$62.65 on Binance at 15:22 UTC 9 Dec 2026, +6.2% on the day,
+  testing resistance $62.50-$62.67 (the day's high).
+- Target $63.85 = the seven-day midpoint (7-day range $55.27-$72.42).
+- "Tomorrow" = 10 Dec 2026.
+
+The program writes exactly one sentence to /output/entry.txt:
+an exact SOL/USD price target for tomorrow plus the single catalyst,
+with no trailing newline and no extra whitespace.
+"""
+
+import os
+
+ENTRY = (
+    "SOL hits $63.85 on Dec. 10 as $62.67 flips from ceiling to buy "
+    "trigger, forcing shorts to cover into the seven-day midpoint."
+)
+
+
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+        f.write(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
